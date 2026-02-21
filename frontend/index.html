@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Real-time satellite traffic monitoring and collision detection dashboard" />
+  <title>Satellite Traffic Dashboard • Live Monitoring</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <!-- Cesium CDN (requires internet) -->
+  <link href="https://cesium.com/downloads/cesiumjs/releases/1.114/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.114/Build/Cesium/Cesium.js"></script>
+</head>
+<body>
+  <div id="app">
+    <aside id="left" class="sidebar">
+      <header class="card header">
+        <div class="header-content">
+          <div>
+            <h1 class="title">
+              <span class="title-icon">🛰️</span>
+              Satellite Traffic
+              <span class="live-badge">LIVE</span>
+            </h1>
+            <div class="sat-meta">Real-time monitoring • N2YO API</div>
+          </div>
+          <button class="btn btn-icon" id="btn-center" title="Reset camera view">
+            <span>🏠</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="card stats-card">
+        <h2 class="card-title">Overview</h2>
+        <div class="counts">
+          <div class="count-box stat-box">
+            <div class="stat-item">
+              <div class="stat-label">Total Satellites</div>
+              <div class="num stat-value" id="count-total">0</div>
+            </div>
+            <div class="stat-group">
+              <div class="stat-item">
+                <div class="stat-label">LEO</div>
+                <div class="num stat-value leo" id="count-leo">0</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">GEO</div>
+                <div class="num stat-value geo" id="count-geo">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="count-box alert-box">
+            <div class="stat-item">
+              <div class="stat-label">Collision Alerts</div>
+              <div id="count-alerts" class="num stat-value alert">0</div>
+            </div>
+            <button class="btn btn-icon" id="btn-mute" title="Toggle alert sounds">
+              <span id="mute-icon">🔊</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card alerts-card">
+        <div class="card-header">
+          <h2 class="card-title">Collision Alerts</h2>
+          <div class="alert-count-badge" id="alert-count-badge">0</div>
+        </div>
+        <div class="feed" id="alerts-feed">
+          <div class="feed-empty">No active collision alerts</div>
+        </div>
+      </section>
+
+      <section class="card info-panel">
+        <h2 class="card-title">Satellite Details</h2>
+        <div id="sat-info" class="sat-info-content">
+          <div class="info-placeholder">
+            <span class="info-icon">👆</span>
+            <p>Click a satellite on the globe to view details</p>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <main id="cesiumContainer" class="globe-container">
+      <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Initializing 3D Globe...</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
